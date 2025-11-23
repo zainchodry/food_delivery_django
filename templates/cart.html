@@ -1,0 +1,148 @@
+{% extends "base.html" %}
+{% block content %}
+<style>
+  body {
+    background: #f8f9fa;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  }
+
+  .cart-container {
+    max-width: 900px;
+    margin: 50px auto;
+    padding: 30px 35px;
+    background: #ffffff;
+    border-radius: 12px;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+  }
+
+  .cart-container h2 {
+    text-align: center;
+    font-weight: 600;
+    color: #343a40;
+    margin-bottom: 30px;
+  }
+
+  table {
+    width: 100%;
+    border-collapse: separate;
+    border-spacing: 0 10px;
+  }
+
+  th, td {
+    padding: 12px 15px;
+    text-align: left;
+    border-radius: 8px;
+  }
+
+  th {
+    background: #007bff;
+    color: #fff;
+    font-weight: 600;
+  }
+
+  td {
+    background: #f1f3f5;
+    color: #495057;
+  }
+
+  td a.btn {
+    padding: 5px 10px;
+    font-size: 13px;
+    border-radius: 6px;
+    text-decoration: none;
+    color: #fff;
+    transition: 0.3s;
+  }
+
+  td a.btn-success {
+    background-color: #28a745;
+    border: none;
+  }
+
+  td a.btn-success:hover {
+    background-color: #218838;
+  }
+
+  h3 {
+    text-align: right;
+    margin-top: 20px;
+    font-weight: 600;
+    color: #343a40;
+  }
+
+  .btn-success {
+    display: block;
+    width: 100%;
+    max-width: 200px;
+    margin: 20px auto 0;
+    padding: 12px;
+    font-size: 16px;
+    border-radius: 8px;
+    text-align: center;
+    transition: 0.3s;
+  }
+
+  .btn-success:hover {
+    background-color: #218838;
+  }
+
+  p {
+    text-align: center;
+    font-size: 16px;
+    color: #6c757d;
+  }
+
+  @media (max-width: 768px) {
+    .cart-container {
+      padding: 20px;
+    }
+
+    table, th, td {
+      display: block;
+      width: 100%;
+    }
+
+    th {
+      display: none;
+    }
+
+    td {
+      margin-bottom: 10px;
+    }
+
+    td::before {
+      content: attr(data-label);
+      font-weight: 600;
+      display: block;
+      margin-bottom: 5px;
+      color: #495057;
+    }
+  }
+</style>
+
+<div class="cart-container">
+    <h2>Your Cart</h2>
+
+    {% if cart.cartitem_set.all %}
+    <table>
+        <tr>
+            <th>Item</th>
+            <th>Price</th>
+            <th>Qty</th>
+            <th>Total</th>
+            <th>Action</th>
+        </tr>
+
+        {% for item in cart.cartitem_set.all %}
+            {% include "cart/item_row.html" %}
+        {% endfor %}
+    </table>
+
+    <h3>Total: Rs {{ cart.total_price }}</h3>
+    <a href="{% url 'orders:checkout' %}" class="btn btn-success">Checkout</a>
+
+    {% else %}
+    <p>Your cart is empty.</p>
+    {% endif %}
+</div>
+{% endblock %}

@@ -1,0 +1,57 @@
+{% extends "base.html" %}
+{% block content %}
+<style>
+  body {
+    background: #f8f9fa;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  }
+
+  .order-success-container {
+    max-width: 500px;
+    margin: 60px auto;
+    padding: 30px 40px;
+    background: #ffffff;
+    border-radius: 12px;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+    text-align: center;
+  }
+
+  .order-success-container h2 {
+    color: #28a745;
+    font-weight: 700;
+    margin-bottom: 20px;
+  }
+
+  .order-success-container p {
+    font-size: 16px;
+    margin-bottom: 15px;
+    color: #495057;
+  }
+
+  .order-success-container p strong {
+    color: #343a40;
+    font-weight: 600;
+  }
+
+  .btn-primary {
+    padding: 10px 25px;
+    font-size: 16px;
+    font-weight: 500;
+    border-radius: 8px;
+    background: #007bff;
+    border: none;
+    transition: 0.3s;
+  }
+
+  .btn-primary:hover {
+    background: #0056b3;
+  }
+</style>
+
+<div class="order-success-container">
+    <h2>Order Successful!</h2>
+    <p>Your order ID is <strong>#{{ order.id }}</strong></p>
+    <p>Status: {{ order.status }}</p>
+    <a href="{% url 'orders:order_list' %}" class="btn btn-primary">View My Orders</a>
+</div>
+{% endblock %}

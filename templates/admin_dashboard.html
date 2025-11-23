@@ -1,0 +1,63 @@
+{% extends "base.html" %}
+{% block content %}
+<style>
+  body {
+    background: #f8f9fa;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  }
+
+  .dashboard-container {
+    max-width: 1200px;
+    margin: 50px auto;
+    padding: 20px 30px;
+  }
+
+  .dashboard-container h2 {
+    text-align: center;
+    font-weight: 600;
+    color: #343a40;
+    margin-bottom: 30px;
+  }
+
+  .dashboard-card {
+    border-radius: 12px;
+    box-shadow: 0 6px 15px rgba(0, 0, 0, 0.1);
+    padding: 20px;
+    margin: 10px 0;
+    text-align: center;
+    background: #ffffff;
+    transition: 0.3s;
+    font-weight: 500;
+    font-size: 18px;
+    color: #495057;
+  }
+
+  .dashboard-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 25px rgba(0,0,0,0.15);
+  }
+
+  .row {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-around;
+  }
+
+  @media (max-width: 768px) {
+    .row {
+      flex-direction: column;
+      align-items: center;
+    }
+  }
+</style>
+
+<div class="dashboard-container">
+    <h2>Admin Dashboard</h2>
+    <div class="row">
+        <div class="dashboard-card col-md-3">Total Users: {{ total_users }}</div>
+        <div class="dashboard-card col-md-3">Total Restaurants: {{ total_restaurants }}</div>
+        <div class="dashboard-card col-md-3">Total Orders: {{ total_orders }}</div>
+        <div class="dashboard-card col-md-3">Pending Deliveries: {{ pending_deliveries }}</div>
+    </div>
+</div>
+{% endblock %}

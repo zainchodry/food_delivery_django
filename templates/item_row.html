@@ -1,0 +1,80 @@
+<tr>
+    <td>{{ item.item.name }}</td>
+    <td>Rs {{ item.item.price }}</td>
+
+    <td>
+        <form method="POST" action="{% url 'cart:update_quantity' item.item.id %}" class="quantity-form">
+            {% csrf_token %}
+            <input type="number" name="quantity" min="1" value="{{ item.quantity }}" class="quantity-input">
+            <button type="submit" class="btn btn-sm btn-primary">Update</button>
+        </form>
+    </td>
+
+    <td>Rs {{ item.total_price }}</td>
+
+    <td>
+        <a href="{% url 'cart:remove_from_cart' item.item.id %}" class="btn btn-sm btn-danger">Remove</a>
+    </td>
+</tr>
+
+<style>
+    .quantity-form {
+        display: flex;
+        align-items: center;
+        gap: 5px;
+    }
+
+    .quantity-input {
+        width: 60px;
+        padding: 5px 8px;
+        border: 1px solid #ced4da;
+        border-radius: 5px;
+        font-size: 14px;
+        text-align: center;
+    }
+
+    .quantity-input:focus {
+        outline: none;
+        border-color: #007bff;
+        box-shadow: 0 0 5px rgba(0,123,255,0.3);
+    }
+
+    .btn-sm {
+        padding: 5px 10px;
+        font-size: 13px;
+        border-radius: 5px;
+        text-decoration: none;
+        transition: 0.3s;
+    }
+
+    .btn-sm.btn-primary {
+        background-color: #007bff;
+        color: #fff;
+        border: none;
+    }
+
+    .btn-sm.btn-primary:hover {
+        background-color: #0069d9;
+    }
+
+    .btn-sm.btn-danger {
+        background-color: #dc3545;
+        color: #fff;
+        border: none;
+    }
+
+    .btn-sm.btn-danger:hover {
+        background-color: #c82333;
+    }
+
+    @media (max-width: 768px) {
+        .quantity-form {
+            flex-direction: column;
+            align-items: flex-start;
+        }
+
+        .quantity-input {
+            width: 100%;
+        }
+    }
+</style>

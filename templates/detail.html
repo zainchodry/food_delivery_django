@@ -1,0 +1,135 @@
+{% extends "base.html" %}
+{% block content %}
+<style>
+  body {
+    background: #f8f9fa;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  }
+
+  .restaurant-detail-container {
+    max-width: 1000px;
+    margin: 50px auto;
+    padding: 30px 40px;
+    background: #ffffff;
+    border-radius: 12px;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+  }
+
+  .restaurant-detail-container h2 {
+    text-align: center;
+    margin-bottom: 20px;
+    font-weight: 700;
+    color: #343a40;
+  }
+
+  .restaurant-detail-container p {
+    font-size: 16px;
+    margin-bottom: 10px;
+    color: #495057;
+  }
+
+  .restaurant-detail-container p strong {
+    color: #007bff;
+  }
+
+  h3 {
+    margin-top: 30px;
+    margin-bottom: 15px;
+    color: #343a40;
+    font-weight: 600;
+  }
+
+  .btn-success {
+    border-radius: 8px;
+    padding: 8px 15px;
+    font-size: 14px;
+    font-weight: 500;
+    background: #28a745;
+    border: none;
+    color: #fff;
+    transition: 0.3s;
+    margin-bottom: 20px;
+  }
+
+  .btn-success:hover {
+    background: #218838;
+  }
+
+  .card {
+    border-radius: 12px;
+    overflow: hidden;
+    transition: 0.3s;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.05);
+  }
+
+  .card:hover {
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+  }
+
+  .card-img-top {
+    height: 180px;
+    object-fit: cover;
+  }
+
+  .card-body h5 {
+    font-weight: 600;
+    margin-bottom: 10px;
+    color: #343a40;
+  }
+
+  .card-body p {
+    font-size: 14px;
+    font-weight: 500;
+    margin-bottom: 10px;
+    color: #495057;
+  }
+
+  .card-body .btn-sm {
+    border-radius: 6px;
+    padding: 4px 10px;
+    font-size: 13px;
+  }
+
+  .btn-warning {
+    background: #ffc107;
+    border: none;
+    color: #fff;
+  }
+
+  .btn-warning:hover {
+    background: #e0a800;
+  }
+</style>
+
+<div class="restaurant-detail-container">
+    <h2>{{ restaurant.name }}</h2>
+    <p><strong>Address:</strong> {{ restaurant.address }}</p>
+    <p><strong>Description:</strong> {{ restaurant.description }}</p>
+
+    <h3>Menu Items</h3>
+
+    <a href="{% url 'restaurants:menu_add' restaurant.id %}" class="btn btn-success">
+        Add New Menu Item
+    </a>
+
+    <div class="row">
+        {% for item in menu_items %}
+        <div class="col-md-4">
+            <div class="card mb-3">
+                {% if item.image %}
+                <img src="{{ item.image.url }}" class="card-img-top" alt="{{ item.name }}">
+                {% endif %}
+                <div class="card-body">
+                    <h5>{{ item.name }}</h5>
+                    <p>{{ item.price }} PKR</p>
+
+                    <a href="{% url 'restaurants:menu_edit' item.id %}" class="btn btn-sm btn-warning">
+                        Edit
+                    </a>
+                </div>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+</div>
+{% endblock %}

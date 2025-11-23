@@ -1,0 +1,98 @@
+# ======================================
+# Python
+# ======================================
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Virtual Environment
+venv/
+env/
+ENV/
+.virtualenv/
+.venv/
+
+# Distribution / Packaging
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
+*.egg-info/
+.installed.cfg
+
+# Installer logs
+pip-log.txt
+pip-delete-this-directory.txt
+
+# Unit test / coverage reports
+htmlcov/
+.tox/
+.nox/
+.coverage
+.coverage.*
+.cache
+pytest_cache/
+nosetests.xml
+coverage.xml
+*.cover
+*.py,cover
+
+# ======================================
+# Django
+# ======================================
+*.log
+*.pot
+*.pyc
+db.sqlite3
+db.sqlite3-journal
+
+# Django cache
+django_cache/
+cache/
+*.cache
+
+# Static & Media
+staticfiles/
+static/
+media/
+
+# Migrations (optional — remove if you want to track migrations)
+**/migrations/**/*
+!**/migrations/__init__.py
+
+# ======================================
+# Environment Variables
+# ======================================
+.env
+.env.*
+*.env
+*.local
+
+# ======================================
+# IDE / Editors
+# ======================================
+
+# VSCode
+.vscode/
+.code-workspace
+
+# PyCharm
+.idea/
+*.iml
+
+# Sublime
+*.sublime-project
+*.sublime-workspace
+
+# ======================================
+# OS Files
+# ======================================
+.DS_Store
+Thumbs.db

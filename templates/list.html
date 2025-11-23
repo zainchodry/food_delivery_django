@@ -1,0 +1,93 @@
+{% extends "base.html" %}
+{% block content %}
+<style>
+  body {
+    background: #f8f9fa;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  }
+
+  .restaurants-container {
+    max-width: 1000px;
+    margin: 50px auto;
+    padding: 20px 30px;
+    background: #ffffff;
+    border-radius: 12px;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+  }
+
+  .restaurants-container h2 {
+    text-align: center;
+    font-weight: 600;
+    color: #343a40;
+    margin-bottom: 30px;
+  }
+
+  .card {
+    border-radius: 12px;
+    overflow: hidden;
+    transition: 0.3s;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.05);
+  }
+
+  .card:hover {
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+  }
+
+  .card-img-top {
+    height: 180px;
+    object-fit: cover;
+  }
+
+  .card-body h5.card-title {
+    font-weight: 600;
+    color: #343a40;
+    margin-bottom: 10px;
+  }
+
+  .card-body p {
+    font-size: 14px;
+    color: #495057;
+    margin-bottom: 15px;
+  }
+
+  .card-body .btn {
+    border-radius: 8px;
+    font-size: 14px;
+    padding: 6px 12px;
+    transition: 0.3s;
+  }
+
+  .card-body .btn-primary {
+    background: #007bff;
+    border: none;
+    color: #fff;
+  }
+
+  .card-body .btn-primary:hover {
+    background: #0056b3;
+  }
+</style>
+
+<div class="restaurants-container">
+    <h2>Restaurants</h2>
+
+    <div class="row">
+        {% for restaurant in restaurants %}
+        <div class="col-md-4">
+            <div class="card mb-3">
+                {% if restaurant.logo %}
+                <img src="{{ restaurant.logo.url }}" class="card-img-top" alt="{{ restaurant.name }}">
+                {% endif %}
+                <div class="card-body">
+                    <h5 class="card-title">{{ restaurant.name }}</h5>
+                    <p>{{ restaurant.address }}</p>
+                    <a href="{% url 'restaurants:detail' restaurant.id %}" class="btn btn-primary">
+                        View
+                    </a>
+                </div>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+</div>
+{% endblock %}

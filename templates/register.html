@@ -1,0 +1,98 @@
+{% extends 'base.html' %}
+{% block content %}
+<style>
+  body {
+    background: #f8f9fa;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  }
+
+  .register-container {
+    max-width: 450px;
+    margin: 50px auto;
+    padding: 30px 40px;
+    background: #ffffff;
+    border-radius: 12px;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+    transition: all 0.3s ease-in-out;
+  }
+
+  .register-container:hover {
+    box-shadow: 0 12px 25px rgba(0, 0, 0, 0.15);
+  }
+
+  .register-container h2 {
+    text-align: center;
+    margin-bottom: 25px;
+    color: #343a40;
+    font-weight: 600;
+  }
+
+  .form-group label {
+    font-weight: 500;
+    color: #495057;
+  }
+
+  .form-control {
+    border-radius: 8px;
+    padding: 10px 12px;
+    font-size: 14px;
+    transition: 0.3s;
+  }
+
+  .form-control:focus {
+    border-color: #007bff;
+    box-shadow: 0 0 5px rgba(0, 123, 255, 0.5);
+  }
+
+  .btn-primary {
+    width: 100%;
+    border-radius: 8px;
+    padding: 10px;
+    font-size: 16px;
+    font-weight: 500;
+    background: #007bff;
+    border: none;
+    transition: 0.3s;
+  }
+
+  .btn-primary:hover {
+    background: #0056b3;
+  }
+
+  p.mt-2 {
+    text-align: center;
+    font-size: 14px;
+    color: #6c757d;
+  }
+
+  p.mt-2 a {
+    color: #007bff;
+    text-decoration: none;
+  }
+
+  p.mt-2 a:hover {
+    text-decoration: underline;
+  }
+
+  small.text-danger {
+    display: block;
+    margin-top: 5px;
+  }
+</style>
+
+<div class="register-container">
+    <h2>Create Account</h2>
+    <form method="POST" enctype="multipart/form-data">
+        {% csrf_token %}
+        {% for fm in form %}
+        <div class="form-group mb-3">
+            {{ fm.label_tag }}
+            {{ fm }}
+            <small class="text-danger">{{ fm.errors|striptags }}</small>
+        </div>
+        {% endfor %}
+        <button class="btn btn-primary">Register</button>
+    </form>
+    <p class="mt-2">Already have an account? <a href="{% url 'login' %}">Login</a></p>
+</div>
+{% endblock %}

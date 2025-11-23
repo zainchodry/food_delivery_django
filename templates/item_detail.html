@@ -1,0 +1,51 @@
+{% extends "base.html" %}
+{% block content %}
+<style>
+  body {
+    background: #f8f9fa;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  }
+
+  .item-detail-container {
+    max-width: 700px;
+    margin: 50px auto;
+    padding: 30px 40px;
+    background: #ffffff;
+    border-radius: 12px;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+  }
+
+  .item-detail-container h2 {
+    text-align: center;
+    margin-bottom: 20px;
+    font-weight: 700;
+    color: #343a40;
+  }
+
+  .item-detail-container p {
+    font-size: 16px;
+    margin-bottom: 12px;
+    color: #495057;
+  }
+
+  .item-detail-container p strong {
+    color: #007bff;
+  }
+
+  .item-description {
+    border-top: 1px solid #dee2e6;
+    padding-top: 15px;
+    margin-top: 15px;
+    font-size: 15px;
+    color: #6c757d;
+  }
+</style>
+
+<div class="item-detail-container">
+    <h2>{{ item.name }}</h2>
+    <p><strong>Restaurant:</strong> {{ item.restaurant.name }}</p>
+    <p><strong>Category:</strong> {{ item.category.name }}</p>
+    <p><strong>Price:</strong> {{ item.price }} PKR</p>
+    <p class="item-description">{{ item.description }}</p>
+</div>
+{% endblock %}

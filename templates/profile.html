@@ -1,0 +1,89 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<style>
+  body {
+    background: #f8f9fa;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  }
+
+  .profile-container {
+    max-width: 500px;
+    margin: 50px auto;
+    padding: 30px 40px;
+    background: #ffffff;
+    border-radius: 12px;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+    transition: all 0.3s ease-in-out;
+  }
+
+  .profile-container:hover {
+    box-shadow: 0 12px 25px rgba(0, 0, 0, 0.15);
+  }
+
+  .profile-container h2 {
+    text-align: center;
+    margin-bottom: 25px;
+    color: #343a40;
+    font-weight: 600;
+  }
+
+  .profile-image {
+    display: block;
+    margin: 0 auto 20px auto;
+    border-radius: 50%;
+    border: 3px solid #007bff;
+    object-fit: cover;
+  }
+
+  form {
+    margin-top: 20px;
+  }
+
+  .form-control, .form-select, .form-file {
+    border-radius: 8px;
+    padding: 10px 12px;
+    font-size: 14px;
+    margin-bottom: 15px;
+  }
+
+  .form-control:focus, .form-select:focus {
+    border-color: #007bff;
+    box-shadow: 0 0 5px rgba(0, 123, 255, 0.5);
+  }
+
+  .btn-primary {
+    width: 100%;
+    border-radius: 8px;
+    padding: 10px;
+    font-size: 16px;
+    font-weight: 500;
+    background: #007bff;
+    border: none;
+    transition: 0.3s;
+  }
+
+  .btn-primary:hover {
+    background: #0056b3;
+  }
+
+  small.text-danger {
+    display: block;
+    margin-top: -10px;
+    margin-bottom: 10px;
+  }
+</style>
+
+<div class="profile-container">
+    <h2>My Profile</h2>
+
+    <img src="{{ profile.profile_image.url }}" width="120" height="120" class="profile-image" 
+         onerror="this.src='/static/default.png'">
+
+    <form method="POST" enctype="multipart/form-data">
+        {% csrf_token %}
+        {{ form.as_p }}
+        <button class="btn btn-primary">Update</button>
+    </form>
+</div>
+{% endblock %}

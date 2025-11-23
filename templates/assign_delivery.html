@@ -1,0 +1,76 @@
+{% extends "base.html" %}
+{% block content %}
+<style>
+  body {
+    background: #f8f9fa;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  }
+
+  .form-container {
+    max-width: 500px;
+    margin: 50px auto;
+    padding: 30px 35px;
+    background: #ffffff;
+    border-radius: 12px;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+  }
+
+  .form-container h2 {
+    text-align: center;
+    margin-bottom: 25px;
+    font-weight: 600;
+    color: #343a40;
+  }
+
+  form {
+    margin-top: 20px;
+  }
+
+  .form-control, .form-select {
+    width: 100%;
+    padding: 10px 12px;
+    border-radius: 8px;
+    border: 1px solid #ced4da;
+    font-size: 14px;
+    margin-bottom: 15px;
+    transition: 0.3s;
+  }
+
+  .form-control:focus, .form-select:focus {
+    border-color: #28a745;
+    box-shadow: 0 0 5px rgba(40, 167, 69, 0.5);
+    outline: none;
+  }
+
+  button.btn-success {
+    width: 100%;
+    border-radius: 8px;
+    padding: 12px;
+    font-size: 16px;
+    font-weight: 500;
+    background: #28a745;
+    border: none;
+    color: #fff;
+    transition: 0.3s;
+  }
+
+  button.btn-success:hover {
+    background: #218838;
+  }
+
+  small.text-danger {
+    display: block;
+    margin-top: -10px;
+    margin-bottom: 10px;
+  }
+</style>
+
+<div class="form-container">
+    <h2>Assign Delivery for Order #{{ order.id }}</h2>
+    <form method="post">
+        {% csrf_token %}
+        {{ form.as_p }}
+        <button class="btn btn-success">Save</button>
+    </form>
+</div>
+{% endblock %}
