@@ -107,6 +107,7 @@
     </div>
 
     <div class="row mt-3">
+        {% if items.exists %}
         {% for item in items %}
         <div class="col-md-4">
             <div class="card mb-3">
@@ -118,3 +119,12 @@
                     <p>{{ item.price }} PKR</p>
                     <a href="{% url 'menu:item_detail' item.id %}" class="btn btn-primary btn-sm">View</a>
                 </div>
+            </div>
+        </div>
+        {% endfor %}
+        {% else %}
+        <p class="text-center">No food items available for this restaurant.</p>
+        {% endif %}
+    </div>
+</div>
+{% endblock %}

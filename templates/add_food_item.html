@@ -1,9 +1,8 @@
-{% extends "base.html" %}
-{% block content %}
+{% extends "base.html" %} {% block content %}
 <style>
   body {
     background: #f8f9fa;
-    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
   }
 
   .form-container {
@@ -26,7 +25,9 @@
     margin-top: 20px;
   }
 
-  .form-control, .form-select, .form-file {
+  .form-control,
+  .form-select,
+  .form-file {
     width: 100%;
     padding: 10px 12px;
     border-radius: 8px;
@@ -36,7 +37,8 @@
     transition: 0.3s;
   }
 
-  .form-control:focus, .form-select:focus {
+  .form-control:focus,
+  .form-select:focus {
     border-color: #28a745;
     box-shadow: 0 0 5px rgba(40, 167, 69, 0.5);
     outline: none;
@@ -64,12 +66,16 @@
   }
 </style>
 
+{% if user.profile.is_restaurant_owner %}
 <div class="form-container">
-    <h2>{% if food_item %}Edit{% else %}Add{% endif %} Food Item</h2>
-    <form method="POST" enctype="multipart/form-data">
-        {% csrf_token %}
-        {{ form.as_p }}
-        <button class="btn btn-success">{% if food_item %}Update{% else %}Add{% endif %}</button>
-    </form>
+  <h2>{% if food_item %}Edit{% else %}Add{% endif %} Food Item</h2>
+  <form method="POST" enctype="multipart/form-data">
+    {% csrf_token %} {{ form.as_p }}
+    <button class="btn btn-success">
+      {% if food_item %}Update{% else %}Add{% endif %}
+    </button>
+  </form>
 </div>
-{% endblock %}
+{% else %}
+<p>You do not have permission to access this page.</p>
+{% endif %} {% endblock %}

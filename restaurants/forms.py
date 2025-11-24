@@ -18,7 +18,7 @@ class RestaurantForm(forms.ModelForm):
                 "class": "form-control",
                 "placeholder": "Enter restaurant name"
             }),
-            "category": forms.TextInput(attrs={
+            "category": forms.Select(attrs={
                 "class": "form-control",
                 "placeholder": "Enter category (e.g., Italian, Fast Food)"
             }),

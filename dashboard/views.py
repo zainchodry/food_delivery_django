@@ -20,7 +20,7 @@ def dashboard_home(request):
 
     elif hasattr(user, "profile") and user.profile.is_restaurant_owner:
         restaurants = Restaurant.objects.filter(owner=user)
-        orders = Order.objects.filter(restaurant__in=restaurants)
+        orders = Order.objects.filter(items__item__restaurant__in=restaurants).distinct()
         menu_items = FoodItem.objects.filter(restaurant__in=restaurants)
         context['restaurants'] = restaurants
         context['orders'] = orders

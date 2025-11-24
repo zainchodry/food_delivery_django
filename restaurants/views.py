@@ -4,6 +4,7 @@ from django.http import HttpResponseForbidden
 
 from .models import Restaurant, RestaurantCategory, MenuItem
 from .forms import RestaurantForm, MenuItemForm
+from menu.models import FoodItem, FoodCategory
 
 
 def restaurant_list(request):
@@ -17,12 +18,21 @@ def restaurant_list(request):
 
 def restaurant_detail(request, pk):
     restaurant = get_object_or_404(Restaurant, pk=pk)
-    menu_items = restaurant.menu_items.all()
-    return render(request, "detail.html", {
-        "restaurant": restaurant,
-        "menu_items": menu_items
-    })
 
+    food_items = FoodItem.objects.filter(restaurant=restaurant, is_available=True)
+
+    categories = FoodCategory.objects.all()
+
+    category_filter = request.GET.get("category")
+    if category_filter:
+        food_items = food_items.filter(category__name__icontains=category_filter)
+
+    context = {
+        "restaurant": restaurant,
+        "food_items": food_items,
+        "categories": categories
+    }
+    return render(request, "detail.html", context)
 
 @login_required
 def restaurant_create(request):

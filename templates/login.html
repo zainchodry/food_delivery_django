@@ -106,9 +106,6 @@
             <small class="text-danger">{{ fm.errors|striptags }}</small>
         </div>
         {% endfor %}
-        <div class="forgot-password">
-            <a href="{% url 'password_reset' %}">Forgot Password?</a>
-        </div>
         <button class="btn btn-primary mt-3">Login</button>
     </form>
     <p class="mt-2">Don't have an account? <a href="{% url 'register' %}">Register</a></p>

@@ -15,17 +15,20 @@
     box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
   }
 
-  .restaurant-detail-container h2 {
+  .restaurant-detail-header {
     text-align: center;
     margin-bottom: 20px;
+  }
+
+  .restaurant-detail-header h2 {
     font-weight: 700;
     color: #343a40;
   }
 
   .restaurant-detail-container p {
     font-size: 16px;
-    margin-bottom: 10px;
     color: #495057;
+    margin-bottom: 10px;
   }
 
   .restaurant-detail-container p strong {
@@ -39,20 +42,29 @@
     font-weight: 600;
   }
 
-  .btn-success {
+  .btn-success, .btn-primary, .btn-warning, .btn-info {
     border-radius: 8px;
-    padding: 8px 15px;
+    padding: 6px 12px;
     font-size: 14px;
     font-weight: 500;
-    background: #28a745;
-    border: none;
-    color: #fff;
     transition: 0.3s;
-    margin-bottom: 20px;
+    margin-bottom: 10px;
   }
 
-  .btn-success:hover {
-    background: #218838;
+  .btn-success { background: #28a745; border: none; color: #fff; }
+  .btn-success:hover { background: #218838; }
+  .btn-primary { background: #007bff; border: none; color: #fff; }
+  .btn-primary:hover { background: #0056b3; }
+  .btn-warning { background: #ffc107; border: none; color: #fff; }
+  .btn-warning:hover { background: #e0a800; }
+  .btn-info { background: #17a2b8; border: none; color: #fff; }
+  .btn-info:hover { background: #138496; }
+
+  .filter-box select {
+    padding: 8px;
+    margin-bottom: 20px;
+    border-radius: 8px;
+    border: 1px solid #ced4da;
   }
 
   .card {
@@ -71,65 +83,82 @@
     object-fit: cover;
   }
 
-  .card-body h5 {
-    font-weight: 600;
-    margin-bottom: 10px;
-    color: #343a40;
-  }
-
-  .card-body p {
-    font-size: 14px;
-    font-weight: 500;
-    margin-bottom: 10px;
-    color: #495057;
-  }
-
-  .card-body .btn-sm {
-    border-radius: 6px;
-    padding: 4px 10px;
+  .availability {
     font-size: 13px;
-  }
-
-  .btn-warning {
-    background: #ffc107;
-    border: none;
-    color: #fff;
-  }
-
-  .btn-warning:hover {
-    background: #e0a800;
+    font-weight: bold;
   }
 </style>
 
 <div class="restaurant-detail-container">
-    <h2>{{ restaurant.name }}</h2>
-    <p><strong>Address:</strong> {{ restaurant.address }}</p>
-    <p><strong>Description:</strong> {{ restaurant.description }}</p>
+
+    <div class="restaurant-detail-header">
+        <h2>{{ restaurant.name }}</h2>
+        <p><strong>Address:</strong> {{ restaurant.address }}</p>
+        <p><strong>Description:</strong> {{ restaurant.description }}</p>
+    </div>
 
     <h3>Menu Items</h3>
 
-    <a href="{% url 'restaurants:menu_add' restaurant.id %}" class="btn btn-success">
-        Add New Menu Item
+    <!-- Owner Only Add Button -->
+    {% if request.user == restaurant.owner %}
+    <a href="{% url 'menu:add_food_item' restaurant.id %}" class="btn btn-success">
+        + Add New Food Item
     </a>
+    {% endif %}
+
+    <!-- Category Filter -->
+    <div class="filter-box">
+        <form method="get">
+            <select name="category" onchange="this.form.submit()">
+                <option value="">All Categories</option>
+                {% for cat in categories %}
+                <option value="{{ cat.name }}" {% if request.GET.category == cat.name %}selected{% endif %}>
+                    {{ cat.name }}
+                </option>
+                {% endfor %}
+            </select>
+        </form>
+    </div>
 
     <div class="row">
-        {% for item in menu_items %}
+        {% for item in food_items %}
         <div class="col-md-4">
             <div class="card mb-3">
                 {% if item.image %}
                 <img src="{{ item.image.url }}" class="card-img-top" alt="{{ item.name }}">
                 {% endif %}
+
                 <div class="card-body">
                     <h5>{{ item.name }}</h5>
-                    <p>{{ item.price }} PKR</p>
+                    <p><strong>Category:</strong> {{ item.category.name }}</p>
+                    <p><strong>Price:</strong> {{ item.price }} PKR</p>
 
-                    <a href="{% url 'restaurants:menu_edit' item.id %}" class="btn btn-sm btn-warning">
-                        Edit
-                    </a>
+                    <!-- Availability -->
+                    {% if item.is_available %}
+                    <p class="availability text-success">Available</p>
+                    {% else %}
+                    <p class="availability text-danger">Not Available</p>
+                    {% endif %}
+
+                    <!-- View Button -->
+                    <a href="{% url 'menu:item_detail' item.id %}" class="btn btn-info btn-sm">View</a>
+
+                    <!-- Customer Only Add to Cart -->
+                    {% if request.user != restaurant.owner and item.is_available %}
+                    <a href="{% url 'cart:add_to_cart' item.id %}" class="btn btn-primary btn-sm">Add to Cart</a>
+                    {% endif %}
+
+                    <!-- Owner Only Edit Button -->
+                    {% if request.user == restaurant.owner %}
+                    <a href="{% url 'menu:edit_food_item' item.id %}" class="btn btn-warning btn-sm">Edit</a>
+                    {% endif %}
                 </div>
             </div>
         </div>
+        {% empty %}
+        <p class="text-center">No menu items added yet.</p>
         {% endfor %}
     </div>
+
 </div>
 {% endblock %}

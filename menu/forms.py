@@ -6,9 +6,9 @@ class FoodItemForm(forms.ModelForm):
         model = FoodItem
         fields = ["category", "name", "description", "price", "image", "is_available"]
         widgets = {
-            "category": forms.TextInput(attrs={
+            "category": forms.Select(attrs={
                 "class": "form-control",
-                "placeholder": "Enter food category (e.g., Pizza, Burger)"
+                "placeholder": "Select food category"
             }),
             "name": forms.TextInput(attrs={
                 "class": "form-control",

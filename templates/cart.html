@@ -1,9 +1,8 @@
-{% extends "base.html" %}
-{% block content %}
+{% extends "base.html" %} {% load mul_filter %} {% block content %}
 <style>
   body {
     background: #f8f9fa;
-    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
   }
 
   .cart-container {
@@ -28,7 +27,8 @@
     border-spacing: 0 10px;
   }
 
-  th, td {
+  th,
+  td {
     padding: 12px 15px;
     text-align: left;
     border-radius: 8px;
@@ -54,6 +54,15 @@
     transition: 0.3s;
   }
 
+  td a.btn-danger {
+    background-color: #dc3545;
+    border: none;
+  }
+
+  td a.btn-danger:hover {
+    background-color: #c82333;
+  }
+
   td a.btn-success {
     background-color: #28a745;
     border: none;
@@ -70,7 +79,7 @@
     color: #343a40;
   }
 
-  .btn-success {
+  .btn-success.checkout {
     display: block;
     width: 100%;
     max-width: 200px;
@@ -82,7 +91,7 @@
     transition: 0.3s;
   }
 
-  .btn-success:hover {
+  .btn-success.checkout:hover {
     background-color: #218838;
   }
 
@@ -97,7 +106,9 @@
       padding: 20px;
     }
 
-    table, th, td {
+    table,
+    th,
+    td {
       display: block;
       width: 100%;
     }
@@ -121,28 +132,46 @@
 </style>
 
 <div class="cart-container">
-    <h2>Your Cart</h2>
+  <h2>Your Cart</h2>
 
-    {% if cart.cartitem_set.all %}
-    <table>
-        <tr>
-            <th>Item</th>
-            <th>Price</th>
-            <th>Qty</th>
-            <th>Total</th>
-            <th>Action</th>
-        </tr>
+  {% if cart.cartitem_set.all %}
+  <table>
+    <tr>
+      <th>Item</th>
+      <th>Price</th>
+      <th>Qty</th>
+      <th>Total</th>
+      <th>Action</th>
+    </tr>
 
-        {% for item in cart.cartitem_set.all %}
-            {% include "cart/item_row.html" %}
-        {% endfor %}
-    </table>
+    {% for item in cart.cartitem_set.all %}
+    <tr>
+      <td data-label="Item">{{ item.item.name }}</td>
+      <td data-label="Price">{{ item.item.price }} PKR</td>
+      <td data-label="Qty">{{ item.quantity }}</td>
+      <td data-label="Total">{{ item.quantity|mul:item.item.price }} PKR</td>
+      <td data-label="Action">
+        <form
+          action="{% url 'cart:remove_from_cart' item.item.id %}"
+          method="post"
+          style="display: inline"
+        >
+          {% csrf_token %}
+          <button type="submit" class="btn btn-danger btn-sm">Remove</button>
+        </form>
+      </td>
+    </tr>
+    {% endfor %}
+  </table>
 
-    <h3>Total: Rs {{ cart.total_price }}</h3>
-    <a href="{% url 'orders:checkout' %}" class="btn btn-success">Checkout</a>
+  <h3>Total: Rs {{ cart.total_price }}</h3>
+  <a href="{% url 'orders:checkout' %}" class="btn btn-success checkout"
+    >Checkout</a
+  >
 
-    {% else %}
-    <p>Your cart is empty.</p>
-    {% endif %}
+  {% else %}
+  <p>Your cart is empty.</p>
+  {% endif %}
 </div>
+
 {% endblock %}
